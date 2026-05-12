@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>都道府県クイズ</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f5f5f5;
+  text-align: center;
+  padding: 20px;
+}
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 400px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #007AFF;
+  color: white;
+  font-size: 16px;
+}
+.answer {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #333;
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<h2>都道府県クイズ</h2>
+<div class="card">
+  <div id="hint1"></div>
+  <div id="hint2" style="margin-top:10px;color:#666"></div>
+  <button onclick="showAnswer()">答えを見る</button>
+  <div id="answer" class="answer"></div>
+</div>
+<button onclick="nextQuestion()">次の問題</button>
+
+<script>
+const quiz = [
+  {h1:"りんご生産量日本一", h2:"ねぶた祭", a:"青森県"},
+  {h1:"メロン生産量日本一", h2:"納豆", a:"茨城県"},
+  {h1:"日本一高い山がある", h2:"ぶどう生産量日本一", a:"山梨県"},
+  {h1:"日本最大の湖", h2:"琵琶湖", a:"滋賀県"},
+  {h1:"世界遺産の神社", h2:"厳島神社", a:"広島県"},
+  {h1:"温泉湧出量日本一", h2:"別府温泉", a:"大分県"},
+  {h1:"キャベツ生産量日本一", h2:"草津温泉", a:"群馬県"},
+  {h1:"面積最小", h2:"讃岐うどん", a:"香川県"},
+  {h1:"JRがない唯一の県", h2:"美ら海水族館", a:"沖縄県"},
+  {h1:"自動車産業", h2:"名古屋", a:"愛知県"}
+];
+
+let current = 0;
+
+function loadQuestion() {
+  document.getElementById("hint1").innerText = "ヒント①: " + quiz[current].h1;
+  document.getElementById("hint2").innerText = "ヒント②: " + quiz[current].h2;
+  document.getElementById("answer").style.display = "none";
+}
+
+function showAnswer() {
+  const ans = document.getElementById("answer");
+  ans.innerText = "答え: " + quiz[current].a;
+  ans.style.display = "block";
+}
+
+function nextQuestion() {
+  current = Math.floor(Math.random() * quiz.length);
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
